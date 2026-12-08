@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cole M. LeBlanc</title>
+  <style>
+    /* Base Reset & Clean Creamy Light Blue Academic/Professional Portfolio Styling */
+    :root {
+      --bg-color: #f0f6fc;
+      --surface-subtle: #e4eef8;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --accent: #1e40af;
+      --accent-hover: #1d4ed8;
+      --border-color: #d6e3f0;
+      --max-width: 820px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      line-height: 1.65;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Simple Top Sticky Navigation Bar */
+    header.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(217, 232, 248, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #c2d6ec;
+      width: 100%;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+      padding: 0.2rem 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--accent);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4.5rem;
+    }
+
+    /* Profile / Hero Section at Top */
+    .hero-section {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Standard Content Sections */
+    section.content-section {
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 4.5rem;
+    }
+
+    section.content-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2.section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.15rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Experience, Projects & Education Entries */
+    .entry-item {
+      margin-bottom: 1.65rem;
+    }
+
+    .entry-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .entry-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .entry-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 0.55rem;
+    }
+
+    ul.clean-list {
+      margin-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Relevant Courses Sub-block */
+    .courses-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.4rem 1.25rem;
+      margin-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Pills / Tags for Skills & Interests */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      list-style: none;
+    }
+
+    .tag-item {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+    }
+
+    /* Minimal Footer */
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 640px) {
+      .hero-section {
+        text-align: center;
+      }
+
+      .nav-container {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 0.85rem;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Menu -->
+  <header class="top-nav">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">Cole M. LeBlanc</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#interests">Interests</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Top Header -->
+    <div class="hero-section">
+      <div class="hero-info">
+        <h1>Cole M. LeBlanc</h1>
+        <p class="hero-subtitle">Bachelor of Arts Business Administration: Finance</p>
+        <p class="hero-subtitle">University of Massachusetts Lowell</p>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="content-section">
+      <h2 class="section-title">About</h2>
+      <p>
+        Motivated Business Administration: Finance student at the University of Massachusetts Lowell with strong analytical, problem-solving, and customer service experience. Demonstrated ability to work in fast-paced environments, manage responsibilities independently and in teams, and communicate effectively with customers and coworkers. Seeking working and internship opportunities to develop financial analysis, business operations, and professional leadership skills.
+      </p>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="content-section">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="entry-item">
+        <div class="entry-header">
+          <h3 class="entry-title">Ice Cream Maker</h3>
+          <span class="entry-date">May 2022 – Present</span>
+        </div>
+        <div class="entry-subtitle">Hodgie's Ice Cream &mdash; Amesbury, MA</div>
+        <ul class="clean-list">
+          <li>Work in a fast-paced environment while identifying and adhering to customer concerns.</li>
+          <li>Prepare and serve ice cream orders accurately and in a timely manner.</li>
+          <li>Operate Emery Thompson Ice Cream machine to prepare ice cream products efficiently and maintain high standards.</li>
+          <li>Assist with maintaining, repairing, and setting up equipment.</li>
+          <li>Manage and worked in small and large groups to maximize proficiency.</li>
+          <li>Train new employees and help boost working standards.</li>
+        </ul>
+      </div>
+
+      <div class="entry-item">
+        <div class="entry-header">
+          <h3 class="entry-title">Parking Associate</h3>
+          <span class="entry-date">May 2023 – 2025</span>
+        </div>
+        <div class="entry-subtitle">LAZ Parking &mdash; Lowell, MA</div>
+        <ul class="clean-list">
+          <li>Performed routine maintenance tasks to keep parking garage facilities clean, safe, and operational.</li>
+          <li>Helped coordinate and run parking operations during events, ensuring efficient setup and steady workflow.</li>
+          <li>Responded to incoming phone calls and assisted customers with questions and requests.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="content-section">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="entry-item">
+        <div class="entry-header">
+          <h3 class="entry-title">Team Operations and Process Improvement Project</h3>
+          <span class="entry-date">2024</span>
+        </div>
+        <ul class="clean-list">
+          <li>Collaborated with a team of five students to plan, develop, and execute a project requiring coordination, problem-solving, and task management.</li>
+          <li>Contributed to project planning, scheduling, and performance evaluation to ensure project objectives were met.</li>
+          <li>Analyzed challenges and implemented solutions that improved overall project effectiveness.</li>
+          <li>Presented project findings and outcomes in a team setting.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="content-section">
+      <h2 class="section-title">Skills</h2>
+      <ul class="tag-list">
+        <li class="tag-item">Microsoft Excel</li>
+        <li class="tag-item">Microsoft Word</li>
+        <li class="tag-item">Microsoft PowerPoint</li>
+        <li class="tag-item">Microsoft Office Suite</li>
+        <li class="tag-item">Financial Calculations</li>
+        <li class="tag-item">Data Analysis</li>
+        <li class="tag-item">Money Handling</li>
+        <li class="tag-item">Problem Solving</li>
+        <li class="tag-item">Teamwork Communication</li>
+        <li class="tag-item">Customer Service</li>
+        <li class="tag-item">Time Management</li>
+      </ul>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="content-section">
+      <h2 class="section-title">Education</h2>
+
+      <div class="entry-item">
+        <div class="entry-header">
+          <h3 class="entry-title">Bachelor of Arts Business Administration: Finance</h3>
+          <span class="entry-date">2024-present | Expected 2028</span>
+        </div>
+        <div class="entry-subtitle">University of Massachusetts Lowell, MA</div>
+
+        <div class="courses-label">Relevant Courses</div>
+        <ul class="course-grid">
+          <li>Calculus I, II</li>
+          <li>Financial Accounting</li>
+          <li>Professional Communications</li>
+          <li>Marketing Principles</li>
+          <li>Statistics</li>
+          <li>Macroeconomics</li>
+          <li>Business Information Systems</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests" class="content-section">
+      <h2 class="section-title">Interests</h2>
+      <ul class="tag-list">
+        <li class="tag-item">Data analytics</li>
+        <li class="tag-item">Math</li>
+        <li class="tag-item">Problem solving</li>
+        <li class="tag-item">Business thinking</li>
+        <li class="tag-item">Financial learning</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Cole M. LeBlanc
+  </footer>
+
+</body>
+</html>
